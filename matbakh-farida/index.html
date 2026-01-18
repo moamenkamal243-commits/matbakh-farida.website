@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مطبخ فريده</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background-color: #fff8f0;
+    margin: 0;
+}
+
+header {
+    background-color: #8b0000;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    width: 90px;
+    margin-bottom: 6px;
+}
+
+section { padding: 20px; }
+h2 { color: #8b0000; }
+
+/* الجاليري */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card p {
+    margin: 6px 0 2px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 14px;
+    color: #8b0000;
+    font-weight: bold;
+}
+
+.card button {
+    margin-top: 6px;
+    background: #8b0000;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* السلة */
+.cart {
+    background: white;
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 14px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.cart ul {
+    list-style: none;
+    padding: 0;
+    font-size: 14px;
+}
+
+.cart li {
+    margin-bottom: 6px;
+}
+
+.cart li button {
+    margin-right: 6px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cart input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+}
+
+.send {
+    width: 100%;
+    background: #25d366;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+footer {
+    background: #8b0000;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="images/logo.png" class="logo">
+    <h1>🍲 مطبخ فريده</h1>
+</header>
+
+<section>
+<h2>📸 منيو مطبخ فريده</h2>
+
+<div class="gallery">
+
+<div class="card"><img src="images/besara.jpg"><p>بصارة</p><span class="price">80 جنيه</span><button onclick="addItem('بصارة',80)">إضافة</button></div>
+
+<div class="card"><img src="images/eggplant_pickles.jpg"><p>باذنجان مخلل</p><span class="price">70 جنيه</span><button onclick="addItem('باذنجان مخلل',70)">إضافة</button></div>
+
+<div class="card"><img src="images/hamam_rice.jpg"><p>حمام محشي</p><span class="price">340 جنيه</span><button onclick="addItem('حمام محشي',340)">إضافة</button></div>
+
+<div class="card"><img src="images/fake_hamam.jpg"><p>حمام كداب</p><span class="price">220 جنيه</span><button onclick="addItem('حمام كداب',220)">إضافة</button></div>
+
+<div class="card"><img src="images/mahshi_koromb.jpg"><p>محشي كرنب</p><span class="price">120 جنيه</span><button onclick="addItem('محشي كرنب',120)">إضافة</button></div>
+
+<div class="card"><img src="images/mahshi_mix.jpg"><p>محشي مشكل</p><span class="price">100 جنيه</span><button onclick="addItem('محشي مشكل',100)">إضافة</button></div>
+
+<div class="card"><img src="images/wara2_3enab.jpg"><p>ورق عنب</p><span class="price">210 جنيه</span><button onclick="addItem('ورق عنب',210)">إضافة</button></div>
+
+<div class="card"><img src="images/hawawshi_meat.jpg"><p>حواوشي بلدي</p><span class="price">320 جنيه</span><button onclick="addItem('حواوشي بلدي',320)">إضافة</button></div>
+
+<div class="card"><img src="images/hawawshi_bread.jpg"><p>رغيف حواوشي</p><span class="price">35 جنيه</span><button onclick="addItem('رغيف حواوشي',35)">إضافة</button></div>
+
+<div class="card"><img src="images/bashamel.jpg"><p>مكرونة بشاميل</p><span class="price">250 جنيه</span><button onclick="addItem('مكرونة بشاميل',250)">إضافة</button></div>
+
+<div class="card"><img src="images/goulash_cheese.jpg"><p>جلاش مكس جبن</p><span class="price">200 جنيه</span><button onclick="addItem('جلاش مكس جبن',200)">إضافة</button></div>
+
+<div class="card"><img src="images/kofta_chicken.jpg"><p>كفتة فراخ</p><span class="price">250 جنيه</span><button onclick="addItem('كفتة فراخ',250)">إضافة</button></div>
+
+<div class="card"><img src="images/kofta_rice_meat.jpg"><p>كفتة أرز لحم بلدي</p><span class="price">320 جنيه</span><button onclick="addItem('كفتة أرز لحم بلدي',320)">إضافة</button></div>
+
+<div class="card"><img src="images/mixed_pickles.jpg"><p>مخلل مشكل</p><span class="price">230 جنيه</span><button onclick="addItem('مخلل مشكل',230)">إضافة</button></div>
+
+<div class="card"><img src="images/qarqeesh.jpg"><p>قرقيش سمن بلدي</p><span class="price">240 جنيه</span><button onclick="addItem('قرقيش سمن بلدي',240)">إضافة</button></div>
+
+</div>
+
+<div class="cart">
+<h3>🛒 طلبك</h3>
+<ul id="cart"></ul>
+<p><b>الإجمالي:</b> <span id="total">0</span> جنيه</p>
+
+<input id="name" placeholder="الاسم">
+<input id="phone" placeholder="رقم الموبايل">
+<input id="day" type="date">
+
+<button class="send" onclick="sendOrder()">إرسال الطلب على واتساب</button>
+</div>
+
+</section>
+
+<footer>
+<p>📞 01282127336</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addItem(name, price) {
+    cart.push({name, price});
+    total += price;
+    renderCart();
+}
+
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    renderCart();
+}
+
+function renderCart() {
+    let ul = document.getElementById("cart");
+    ul.innerHTML = "";
+    cart.forEach((item, index) => {
+        ul.innerHTML += `<li>${item.name} - ${item.price} جنيه <button onclick="removeItem(${index})">❌</button></li>`;
+    });
+    document.getElementById("total").innerText = total;
+}
+
+function sendOrder() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let day = document.getElementById("day").value;
+
+    if (!name || !phone || !day || cart.length === 0) {
+        alert("من فضلك أكمل البيانات وحدد يوم الاستلام");
+        return;
+    }
+
+    let message = `طلب جديد من مطبخ فريده%0A`;
+    message += `الاسم: ${name}%0A`;
+    message += `الموبايل: ${phone}%0A`;
+    message += `يوم الاستلام: ${day}%0A%0A`;
+
+    cart.forEach(item => {
+        message += `- ${item.name} (${item.price} جنيه)%0A`;
+    });
+
+    message += `%0Aالإجمالي: ${total} جنيه`;
+
+    window.open(`https://wa.me/201282127336?text=${message}`, "_blank");
+}
+</script>
+
+</body>
+</html>
